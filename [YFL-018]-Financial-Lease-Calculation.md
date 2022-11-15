@@ -380,9 +380,9 @@ Traceability | Yes
 </ol>
 
 <b>CODE</b>: yoma_subscriptions/models/yfl_financial_lease.py
-button_calculate function: from lines 73 to 92
-compute_financial_lease function: from lines 115 to 127
-compute_financeal_lease_line function: from line 129 to 152
+button_calculate function: from lines 73 to 92 <br/>
+compute_financial_lease function: from lines 115 to 127 <br/>
+compute_financeal_lease_line function: from line 129 to 152 <br/>
 
 ```python
 def button_calculate(self):
