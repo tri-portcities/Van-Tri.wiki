@@ -2,10 +2,14 @@
 
 - **Application**: yoma_subscriptions
 
-**5. Use cases**
-**5.1 Use Case 01: Configure Subscription Templates**
+**USE CASE:**
+<br/>
+***
 
-+++++++++++++++++++++++++++++++++++++++++++++++++++
+<br/>
+<b>USE CASE 01: Configure Subscription Templates</b>
+
+
 
 **Models:** sale.subscription.template
 
@@ -25,40 +29,86 @@
 
 
 
-1. User input recurring_interval = 1 and select recurring_rule_type = monthly
-* yfl_lease_type is available to be selected by the user
+1. User input **recurring_interval** = 1 and select **recurring_rule_type** = _monthly_
+* **yfl_lease_type** is available to be selected by the user
 
-2. If user input recurring_interval > 1 and select recurring_rule_type = monthly
-* yfl_lease_type is selected as None and not available user to select (Read-only) 
+2. If user input recurring_interval > 1 and select **recurring_rule_type** = _monthly_
+* **yfl_lease_type** is selected as None and not available user to select (Read-only) 
 
-3. If the user set recurring_interval is not 1 and selects recurring_ryle_type is not monthly
-* yfl_lease_type is selected as None and not available user to select (Read-only)
+3. If the user set recurring_interval is not 1 and selects **recurring_ryle_type** is not monthly
+* **yfl_lease_type** is selected as None and not available user to select (Read-only)
 
+4. Default Rates will be available when **yfl_lease_type** = financial or operational
+* If **yfl_lease_type** = None → then Default Rates = 0% and it’s Read-only
 
-
-4. Default Rates will be available when yfl_lease_type = financial or operational
-* If yfl_lease_type = None → then Default Rates = 0% and it’s Read-only
-
-5. The user click Save the Sale Subscription, before saving the record
+5. The user click **Save** the Sale Subscription, before saving the record
 * Checking recurring_interval and recurring_rule_type if:
-> * recurring_interval = 1 
-> * recurring_rule_type = monthly
+> * **recurring_interval** = 1 
+> * **recurring_rule_type** = _monthly_
 > * Save the Record
 
 * Checking recurring_interval and recurring_rule_type if:
-> * recurring_interval is not 1
-> * recurring_rule_type is not monthly
-> * Change the yfl_lease_type to None
-> * Return the yfl_default_rates to 0
+> * **recurring_interval** is not 1
+> * **recurring_rule_type** is not monthly
+> * Change the **yfl_lease_type** to None
+> * Return the **yfl_default_rates** to 0
 > * Save the Record
 
 **yoma_subscriptions/views/subscriptions_template_view.xml** line 4 to line 19
 handle points 1, 2, 3 
+```xml
+    <record id="sale_subscription_template_inherit_view_form" model="ir.ui.view">
+        <field name="name">sale.subscription.template.view.form.inherit</field>
+        <field name="model">sale.subscription.template</field>
+        <field name="inherit_id" ref="sale_subscription.sale_subscription_template_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@class='o_row']" position="after">
+                    <field name="yfl_lease_type" 
+                    widget='radio' 
+                    attrs="{'readonly': ['|',
+                                            ('recurring_rule_type','!=','monthly'),
+                                            '&#38;',('recurring_interval','>',1),('recurring_rule_type','=','monthly')]}" 
+                    options="{'horizontal':true}"/>
+                <field name="yfl_default_rates" attrs="{'readonly': [('yfl_lease_type','=','none')]}" />
+            </xpath>
+        </field>
+    </record>
+```
 
 **yoma_subscriptions/models/sale_subscriptions_template.py** line 11 to line 23
 handle points 4, 5
+```python
 
-<b style="font-weight:normal;" id="docs-internal-guid-e71d0be9-7fff-9505-b9b9-6bebc6ba3b9f"><h2 dir="ltr" style="line-height:1.3800000000000001;margin-top:18pt;margin-bottom:6pt;"><span style="font-size:16pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">5.2 Use Case 02: Select Product within Sales Order Line</span></h2><br /><div dir="ltr" style="margin-left:0pt;" align="left">
+    @api.onchange('recurring_interval', 'recurring_rule_type')
+    def _onchange_lease_type(self):
+        for record in self:
+            if not (record.recurring_interval == 1 and record.recurring_rule_type == 'monthly'):
+                record.yfl_lease_type = 'none'
+
+    @api.onchange('yfl_lease_type')
+    def _onchange_default_rate(self):
+        for record in self:
+            if record.yfl_lease_type == 'none':
+                record.yfl_default_rates = 0
+
+
+```
+<br/>
+<br/>
+
+***
+
+<br/>
+<b style="font-weight:normal;" id="docs-internal-guid-e71d0be9-7fff-9505-b9b9-6bebc6ba3b9f">
+<h2 dir="ltr" style="line-height:1.3800000000000001;margin-top:18pt;margin-bottom:6pt;">
+<span style="font-size:16pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+<b>Use Case 02: Select Product within Sales Order Line</b>
+</span>
+</h2>
+</b>
+<br />
+
+<div dir="ltr" style="margin-left:0pt;" align="left">
 
 Description | Enable to input the information when select the product with Subscription Template that is Financial Lease in Lease TypeOdoo will pop up the a pop up window for user to input information for Financial Lease and calculate details for the financial leaseAfter that Odoo will input the unit price to the sales order line after confirming Financial Lease Information.
 -- | --
@@ -67,4 +117,503 @@ Trigger | Create Sales Order
 Customisation | N/A
 Traceability | Yes
 
-</div><br /><h3 dir="ltr" style="line-height:1.3800000000000001;margin-top:16pt;margin-bottom:4pt;"><span style="font-size:12pt;font-family:Raleway,sans-serif;color:#434343;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">Sequence</span></h3><br /><ol style="margin-top:0;margin-bottom:0;padding-inline-start:48px;"><li dir="ltr" style="list-style-type:decimal;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="1"><p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation"><span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">Adding Product within the Sales Order Line</span></p></li><ol style="margin-top:0;margin-bottom:0;padding-inline-start:48px;"><li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2"><p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation"><span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">The </span><span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">sale.order.line.yfl_financial_type</span><span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;"> will be inherited from </span><span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">sales.order.line.product_id.subscription_template_id.yfl_lease_type</span></p></li><li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2"><p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation"><span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">sale.order.line.price_unit</span><span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;"> will be&nbsp;</span></p></li><ol style="margin-top:0;margin-bottom:0;padding-inline-start:48px;"><li dir="ltr" style="list-style-type:lower-roman;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="3"><p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation"><span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">read only if yfl_financial_type = financial or operation</span></p></li><li dir="ltr" style="list-style-type:lower-roman;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="3"><p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation"><span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">editable as Odoo base if yfl_financial_type = none</span></p></li></ol><li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2"><p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation"><span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">Create a button within </span><span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">sale.order.line</span><span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">&nbsp;</span></p></li><ol style="margin-top:0;margin-bottom:0;padding-inline-start:48px;"><li dir="ltr" style="list-style-type:lower-roman;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="3"><p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation"><span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">Available to click when </span><span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">yfl_financial_type</span><span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;"> = </span><span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:italic;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">financial </span><span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">or </span><span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:italic;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">operation</span></p></li><li dir="ltr" style="list-style-type:lower-roman;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="3"><p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation"><span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">When </span><span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">yfl_financial_type</span><span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;"> = none → button is </span><span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:italic;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">invisible</span></p></li></ol></ol></ol></b>
+</div>
+<br />
+<b>Models</b>: sale.order
+
+<ol style="margin-top:0;margin-bottom:0;padding-inline-start:48px;">
+    <li dir="ltr" style="list-style-type:decimal;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="1">
+        <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+            <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                Adding Product within the Sales Order Line
+            </span>
+        </p>
+    </li>
+    <ol style="margin-top:0;margin-bottom:0;padding-inline-start:48px;">
+        <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+            <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                    The <b>sale.order.line.yfl_financial_type</b> will be inherited from <b>sales.order.line.product_id.subscription_template_id.yfl_lease_type</b>
+                </span>
+            </p>
+        </li>
+        <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+            <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                    <b>sale.order.line.price_unit</b> will be
+                </span>
+            </p>
+        </li>
+        <ol style="margin-top:0;margin-bottom:0;padding-inline-start:48px;">
+            <li dir="ltr" style="list-style-type:lower-roman;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="3">
+                <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                    <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                        read only if yfl_financial_type = financial or operation
+                    </span>
+                </p>
+            </li>
+            <li dir="ltr" style="list-style-type:lower-roman;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="3">
+                <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                    <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                        editable as Odoo base if yfl_financial_type = none
+                    </span>
+                </p>
+            </li>
+        </ol>
+    </ol>
+</ol>
+
+<b>CODE</b>: yoma_subscriptions/views/sale_order_line.xml line 12 to 14
+```xml
+            <xpath expr="//page[@name='order_lines']//tree//field[@name='price_unit']" position="attributes">
+                <attribute name="attrs">{'readonly': [('yfl_financial_type','!=','none')]}</attribute>
+            </xpath>
+```
+<ol>
+        <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+            <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                <span
+                    style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                    Create a button within <b>sale.order.line</b>
+                </span>
+            </p>
+        </li>
+        <ol style="margin-top:0;margin-bottom:0;padding-inline-start:48px;">
+            <li dir="ltr" style="list-style-type:lower-roman;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="3">
+                <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                    <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                        Available to click when <b>yfl_financial_type</b> = financial or operation
+                    </span>
+                </p>
+            </li>
+            <li dir="ltr" style="list-style-type:lower-roman;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="3">
+                <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                    <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                        When <b>yfl_financial_type</b> = none → button is invisible
+                    </span>
+                </p>
+            </li>
+        </ol>
+</ol>
+
+<b>CODE</b>: yoma_subscriptions/views/sale_order_line.xml line 15 to 25
+
+```xml
+            <xpath expr="//page[@name='order_lines']//tree//field[@name='name']" position="after">
+                <field name='yfl_financial_lease_id' invisible='1'/>
+                <field name="yfl_financial_type" invisible='1'/>
+                <field name="opportunity_sale_id" invisible='1' />
+                <field name='vehicle_id' readonly='1' force_save='1'/>
+                <field name='vehicle_model_id' attrs="{'readonly': [('state','!=','draft')]}"/>
+                <button string="Configure" 
+                name="configure_button" 
+                type="object" class="oe_highlight" 
+                attrs="{'invisible':[('yfl_financial_type','not in',['financial','operation'])]}"/>
+            </xpath>
+```
+
+<ol>
+    <li dir="ltr" style="list-style-type:decimal;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="1">
+        <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+            <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                User select vehicle within sale.order.line.vehicle_id
+            </span>
+        </p>
+    </li>
+    <li dir="ltr" style="list-style-type:decimal;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="1">
+        <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+            <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                When user click on <b>Configure</b> button → a popup formview will appear for user to inputting value
+            </span>
+        </p>
+    </li>
+    <ol style="margin-top:0;margin-bottom:0;padding-inline-start:48px;">
+        <li dir="ltr" style="list-style-type:lower-roman;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="3">
+            <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                    Create new <b>yfl_financial_lease.id</b>
+                </span>
+            </p>
+        </li>
+        <li dir="ltr" style="list-style-type:lower-roman;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="3">
+            <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                    <b>yfl_financial_lease.order_line_id</b> = <b>sale.order.line.id</b> when click on the <b>Configure</b> button
+                </span>
+            </p>
+        </li>
+        <li dir="ltr" style="list-style-type:lower-roman;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="3">
+            <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                    <b>yfl_financial_lease.vehicle_id</b> = <b>sales.order.line.id.vehicle_id</b>
+                </span>
+            </p>
+        </li>
+        <li dir="ltr" style="list-style-type:lower-roman;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="3">
+            <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                    Get the <b>sale.order.line.order_id.partner_id</b> → input the <b>partner_id</b> into <b>yfl_financial_lease.partner_id</b>
+                </span>
+            </p>
+        </li>
+        <li dir="ltr" style="list-style-type:lower-roman;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="3">
+            <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                    yfl_financial_lease.state = draft
+                </span>
+            </p>
+        </li>
+        <li dir="ltr" style="list-style-type:lower-roman;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="3">
+            <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                    User will input the information as per figure below
+                </span>
+            </p>
+        </li>
+    </ol>
+</ol>
+
+<b>CODE</b>: yoma_subscriptions/views/yfl_financial_lease_view.xml
+```xml
+<record id="yfl_financial_lease_view_form" model="ir.ui.view">
+        <field name="name">yfl.financial.lease.view.form</field>
+        <field name="model">yfl.financial.lease</field>
+        <field name="arch" type="xml">
+            <form attrs="{'readonly': [('has_invoice', '=', True)]}">
+            <header>
+                <field name="state" widget="statusbar" statusbar_visible="draft,running,close,cancelled"/>
+            </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" attrs="{'readonly': [('has_invoice', '=', True)]}"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="calculate_check" invisible='1' force_save='1'/>
+                            <field name="has_invoice" invisible='1'/>
+                            <field name="start_date" attrs="{'readonly': [('has_invoice', '=', True)]}"/>
+                            <field name="end_date" attrs="{'readonly': [('has_invoice', '=', True)]}"/>
+                            <field name="currency_id" readonly='1' force_save='1'/>
+                        </group>
+                        <group>
+                            <field name="partner_id" readonly='1'/>
+                            <field name="vehicle_id" 
+                                domain="[('model_id','=',vehicle_model_id)]" 
+                                options="{'no_create': True, 'no_create_edit': True}" 
+                                attrs="{'readonly': [('state','!=','draft')]}"/>
+                            <field name='vehicle_model_id' readonly='1'/>
+                            <field name='salesman_id' readonly='1' force_save="1"/>
+                        </group>
+                        <group>
+                            <field name="rates" widget='percentage' attrs="{'readonly': [('has_invoice', '=', True)]}"/>
+                            <field name="tenor" attrs="{'readonly': [('has_invoice', '=', True)]}"/> 
+                            <field name="asset_cost" attrs="{'readonly': [('has_invoice', '=', True)]}"/>
+                            <field name="assessed_per_annum" attrs="{'readonly': [('has_invoice', '=', True)]}"/>
+                            <field name="gps_cost" attrs="{'readonly': [('has_invoice', '=', True)]}"/>
+                            <field name="admin_fee" widget='percentage' attrs="{'readonly': [('has_invoice', '=', True)]}"/>
+                            <field name="down_payment" widget='percentage' attrs="{'readonly': [('has_invoice', '=', True)]}"/>
+                            <field name="residual_value" widget='percentage' attrs="{'readonly': [('has_invoice', '=', True)]}"/>
+                            <field name="remark" attrs="{'readonly': [('has_invoice', '=', True)]}"/>
+                        </group>
+                        <group name='payment_amount'>
+                            <field name="down_payment_amount" readonly='1'/> 
+                            <field name="fl_value" readonly='1'/> 
+                            <field name="residual_value_amount" readonly='1'/>
+                            <field name="monthly_payment" readonly='1'/>
+                            <field name="admin_fee_amount" readonly='1'/>
+                            <field name="total_monthly_payment" readonly='1'/>
+                        </group>
+                        <group name="total">
+                            <field name="total_repayment" readonly='1'/>
+                            <field name="total_interest" readonly='1'/>
+                            <field name="total_principal" readonly='1'/>
+                            <field name="total_admin_fee" readonly='1'/>
+                            <field name="total_amount_paid" readonly='1'/>
+                        </group>
+                        <group>
+                            <button string="Calculate" name="button_calculate" type="object" class="btn-primary" attrs="{'invisible': [('has_invoice', '=', True)]}"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="lines" string="Details">
+                            <field name="financial_lease_line_ids" attrs="{'readonly': [('has_invoice', '=', True)]}">
+                                <tree delete="false" create="false">
+                                    <field name='invoice_id' invisible='1'/>
+                                    <field name="sequence" invisible='1'/>
+                                    <field name="month" />
+                                    <field name="monthly_repayment"/>
+                                    <field name="interest" />
+                                    <field name="principal" />
+                                    <field name="loan_balance" />
+                                    <field name="admin_fee"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page name='early_termination' string='Early Termination'>
+                            <group>
+                                <field name="early_termination"/>
+                                <field name='early_termination_id'/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <footer invisible="not context.get('show_button')">
+                    <button name="save_button" string="Save" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel" data-hotkey="z" invisible="not context.get('have_fl_ol')"/>
+                    <button string='Cancel' name='cancel_button' type='object' class='btn-secondary' invisible="context.get('have_fl_ol')"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+```
+
+<ol>
+    <li dir="ltr" style="list-style-type:decimal;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="1">
+        <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+            <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                After inputting the numbers and press <b>Calculate</b> button → the Calculation will follow the [5.3 Use Case 03: Calculation function for Financial Lease]
+            </span>
+        </p>
+    </li>
+</ol>
+
+<b>CODE</b>: yoma_subscriptions/models/yfl_financial_lease.py
+button_calculate function: from lines 73 to 92
+compute_financial_lease function: from lines 115 to 127
+compute_financeal_lease_line function: from line 129 to 152
+
+```python
+def button_calculate(self):
+        self.ensure_one()
+        # Calculate Financial Lease
+        if self.tenor and self.rates:
+            self.compute_financial_lease()
+            self.compute_financeal_lease_line()
+        else:
+            raise ValidationError('Tenor and Interest Rates must be different from 0')
+        # end calculate
+        self.calculate_check = True
+        return {
+            'view_mode': 'form',
+            'res_model': self._name,
+            'res_id': self.id,
+            'type': 'ir.actions.act_window',
+            'target': 'new',
+            'context': {
+                'show_button': True
+            }
+        }
+
+def compute_financial_lease(self):
+        self.down_payment_amount = self.asset_cost * self.down_payment
+        self.fl_value = self.asset_cost + self.gps_cost - self.down_payment_amount
+        self.residual_value_amount = self.residual_value * self.fl_value
+        _monthly_rate = (1 + (self.rates / 12)) ** self.tenor
+        self.monthly_payment = ((self.fl_value * _monthly_rate - self.residual_value_amount) * (self.rates / 12)) / (_monthly_rate - 1)
+        self.admin_fee_amount = self.monthly_payment * self.admin_fee
+        self.total_monthly_payment = self.monthly_payment + self.admin_fee_amount
+        self.total_repayment = self.monthly_payment * self.tenor
+        self.total_admin_fee = self.admin_fee_amount * self.tenor
+        self.total_amount_paid = self.total_repayment + self.total_admin_fee
+        self.total_interest = self.total_repayment - (self.fl_value - self.residual_value_amount)
+        self.total_principal = self.total_repayment - self.total_interest
+
+def compute_financeal_lease_line(self):
+        end_date_of_month = calendar.monthrange(self.start_date.year, self.start_date.month)[1]
+        start_date = self.start_date.day
+        monthrange_start_date = calendar.monthrange(self.start_date.year, self.start_date.month)[1]
+        compute_date = ((end_date_of_month - start_date + 1) /  monthrange_start_date)
+        if start_date == 1:
+            tenor = self.tenor
+        else:
+            tenor = self.tenor + 1
+        datas = [(5, 0, 0)]
+        for sequence in range(0, tenor):
+            if sequence == 0:
+                data = self.compute_financial_lease_line_first_sequence(sequence, start_date, compute_date)
+                previous_line_month_loan_balance = data['loan_balance']
+                first_monthly_repayment = data['monthly_repayment']
+                datas.append((0, 0, data))
+            elif 1 <= sequence < tenor - 1:
+                data = self.compute_financial_lease_line_sequence(sequence, previous_line_month_loan_balance)
+                previous_line_month_loan_balance = data['loan_balance']
+                datas.append((0, 0, data))
+            else:
+                data = self.compute_financial_lease_line_last_sequence(sequence, start_date, previous_line_month_loan_balance, first_monthly_repayment)
+                datas.append((0, 0, data))
+        self.write({'financial_lease_line_ids': datas})
+
+def compute_financial_lease_line_first_sequence(self, sequence, start_date, compute_date):
+        if start_date > 1:
+            monthrange_start_date = calendar.monthrange(self.start_date.year, self.start_date.month)[1]
+            monthly_repayment = ((monthrange_start_date - start_date +1) / monthrange_start_date) * self.monthly_payment
+            interest = self.fl_value * (self.rates / 12) * compute_date
+        elif start_date == 1:
+            monthly_repayment = self.monthly_payment
+            interest = self.fl_value * (self.rates / 12)
+        principal = monthly_repayment - interest
+        loan_balance = self.fl_value - principal
+        admin_fee = self.admin_fee * monthly_repayment
+        data = {'sequence': sequence,
+                'month': sequence + 1,
+                'monthly_repayment': monthly_repayment,
+                'interest': interest,
+                'principal': principal,
+                'loan_balance': loan_balance,
+                'admin_fee': admin_fee}
+        return data
+
+def compute_financial_lease_line_sequence(self, sequence, previous_line_month_loan_balance):
+        monthly_repayment = self.monthly_payment
+        interest = previous_line_month_loan_balance * (self.rates / 12)
+        principal = monthly_repayment - interest
+        loan_balance = previous_line_month_loan_balance - principal
+        admin_fee = self.admin_fee_amount
+        data = {'sequence': sequence,
+                'month': sequence + 1,
+                'monthly_repayment': monthly_repayment,
+                'interest': interest,
+                'principal': principal,
+                'loan_balance': loan_balance,
+                'admin_fee': admin_fee}
+        return data
+
+def compute_financial_lease_line_last_sequence(self, sequence, start_date, previous_line_month_loan_balance, first_monthly_repayment):
+        date_compute = (start_date * 12) / 365
+        if start_date == 1:
+            data = self.compute_financial_lease_line_sequence(sequence, previous_line_month_loan_balance)
+        elif start_date > 1:
+            monthly_repayment = self.monthly_payment - first_monthly_repayment
+            interest = previous_line_month_loan_balance * (self.rates / 12) * date_compute
+            principal = monthly_repayment - interest
+            loan_balance = previous_line_month_loan_balance - principal
+            admin_fee = monthly_repayment * self.admin_fee
+            data = {'sequence': sequence,
+                    'month': sequence + 1,
+                    'monthly_repayment': monthly_repayment,
+                    'interest': interest,
+                    'principal': principal,
+                    'loan_balance': loan_balance,
+                    'admin_fee': admin_fee}
+        return data
+```
+
+<ol>
+    <li dir="ltr" style="list-style-type:decimal;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="1">
+        <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+            <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                User click on <b>Cancel</b> button
+            </span>
+        </p>
+    </li>
+    <ol style="margin-top:0;margin-bottom:0;padding-inline-start:48px;">
+        <li dir="ltr" style="list-style-type:lower-roman;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="3">
+            <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                    The <b>yfl_financial_lease.id</b> will be deleted
+                </span>
+            </p>
+        </li>
+    </ol>
+    <li dir="ltr" style="list-style-type:decimal;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="1">
+        <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+            <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                User click on <b>Save</b> button
+            </span>
+        </p>
+    </li>
+    <ol style="margin-top:0;margin-bottom:0;padding-inline-start:48px;">
+        <li dir="ltr" style="list-style-type:lower-roman;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="3">
+            <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                    Check if the <b>yfl_financial_lease.monthly_payment</b> has been computed or not → Raise Notification Wizard: “You will need to calculate the Financial Lease Information before saving”
+                </span>
+            </p>
+        </li>
+        <li dir="ltr" style="list-style-type:lower-roman;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="3">
+            <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                    <b>yfl_financial_lease.id</b> will be saved and <b>yfl_financial_lease.id.state</b> = draft
+                </span>
+            </p>
+        </li>
+        <li dir="ltr" style="list-style-type:lower-roman;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="3">
+            <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                    <b>yfl_financial_lease.id.monthly_payement</b> will be copied into <b>sale.order.line.price_unit</b>
+                </span>
+            </p>
+        </li>
+        <li dir="ltr" style="list-style-type:lower-roman;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="3">
+            <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                    If user click on <b>Configure</b> again and repeat step#3
+                </span>
+            </p>
+        </li>
+        <ol style="margin-top:0;margin-bottom:0;padding-inline-start:48px;">
+            <li dir="ltr" style="list-style-type:lower-roman;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="3">
+                <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                    <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                        If the user doesn’t follow #4 and click <b>Save</b> → Raise Notification Wizard: <b>“You will need to calculate the Financial Lease Information before saving”</b>
+                    </span>
+                </p>
+            </li>
+            <li dir="ltr" style="list-style-type:lower-roman;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="3">
+                <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                    <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                        If the user follow step #4 → update the <b>sales.order.line.price_unit</b> 
+                    </span>
+                </p>
+            </li>
+        </ol>
+        <li dir="ltr" style="list-style-type:lower-roman;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="3">
+            <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                    Update the sale.order.line.yfl_financial_lease_id with the record created
+                </span>
+            </p>
+        </li>
+    </ol>
+</ol>
+
+<b>CODE</b>: yoma_subscriptions/models/yfl_financial_lease.py from line 94 to line 108
+
+```python
+def save_button(self):
+        self.ensure_one()
+        if not self.calculate_check:
+            raise ValidationError('You will need to calculate the Financial Lease Information before saving')
+        else:
+            final_price = self.monthly_payment + self.admin_fee_amount
+            self.order_line_id.opportunity_sale_id.write({
+                'balance': 100 - (self.down_payment*100),
+                'sale_order_id': self.order_line_id.order_id.id
+            })
+            self.order_line_id.write({
+                'price_unit': final_price,
+                'yfl_financial_lease_id': self.id,
+                'vehicle_id': self.vehicle_id.id,
+            })
+```
+
+<ol>
+    <li dir="ltr" style="list-style-type:lower-roman;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="3">
+        <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+            <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                User click on <b>Save</b> the Sales Order for Quotation or click on <b>Submit for Approval</b>
+            </span>
+        </p>
+    </li>
+    <ol style="margin-top:0;margin-bottom:0;padding-inline-start:48px;">
+        <li dir="ltr" style="list-style-type:lower-roman;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="3">
+            <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                    If the Sales Order is saved but there’s no price_unit for any Sales Order line → raise the notification as per base Odoo
+                </span>
+            </p>
+        </li>
+    </ol>
+</ol>
