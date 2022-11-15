@@ -119,7 +119,6 @@ Traceability | Yes
 
 </div>
 <br />
-<b>Models</b>: sale.order
 
 <ol style="margin-top:0;margin-bottom:0;padding-inline-start:48px;">
     <li dir="ltr" style="list-style-type:decimal;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="1">
