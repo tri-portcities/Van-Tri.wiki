@@ -107,7 +107,7 @@ handle points 4, 5
 </h2>
 </b>
 <br />
-
+<b>Models</b>: sale.order.line
 <div dir="ltr" style="margin-left:0pt;" align="left">
 
 Description | Enable to input the information when select the product with Subscription Template that is Financial Lease in Lease TypeOdoo will pop up the a pop up window for user to input information for Financial Lease and calculate details for the financial leaseAfter that Odoo will input the unit price to the sales order line after confirming Financial Lease Information.
