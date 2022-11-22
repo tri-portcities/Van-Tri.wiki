@@ -1,9 +1,8 @@
 [YFL-018] - Financial Lease Calculation
 
 - **Application**: yoma_subscriptions
-
-**USE CASE:**
 <br/>
+
 ***
 
 <br/>
