@@ -943,6 +943,7 @@ def compute_financial_lease_line_last_sequence(self, sequence, start_date, previ
 ```
 
 </ol>
+</ol>
 
 ***
 
