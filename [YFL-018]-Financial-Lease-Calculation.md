@@ -159,7 +159,7 @@ Traceability | Yes
             </li>
         </ol>
     </ol>
-</ol>
+<ol>
 
 <b>CODE</b>: yoma_subscriptions/views/sale_order_line.xml
 ```xml
@@ -167,7 +167,7 @@ Traceability | Yes
                 <attribute name="attrs">{'readonly': [('yfl_financial_type','!=','none')]}</attribute>
             </xpath>
 ```
-<ol>
+</ol>
         <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
             <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
                 <span
@@ -192,7 +192,7 @@ Traceability | Yes
                 </p>
             </li>
         </ol>
-</ol>
+<ol>
 
 <b>CODE</b>: yoma_subscriptions/views/sale_order_line.xml
 
@@ -210,7 +210,7 @@ Traceability | Yes
             </xpath>
 ```
 
-<ol>
+</ol>
     <li dir="ltr" style="list-style-type:decimal;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="1">
         <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
             <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
@@ -269,7 +269,7 @@ Traceability | Yes
             </p>
         </li>
     </ol>
-</ol>
+<ol>
 
 <b>CODE</b>: yoma_subscriptions/views/yfl_financial_lease_view.xml
 ```xml
@@ -367,7 +367,7 @@ Traceability | Yes
     </record>
 ```
 
-<ol>
+</ol>
     <li dir="ltr" style="list-style-type:decimal;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="1">
         <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
             <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
@@ -375,7 +375,7 @@ Traceability | Yes
             </span>
         </p>
     </li>
-</ol>
+<ol>
 
 <b>CODE</b>: yoma_subscriptions/models/yfl_financial_lease.py
 
@@ -403,7 +403,7 @@ def button_calculate(self):
 
 ```
 
-<ol>
+</ol>
     <li dir="ltr" style="list-style-type:decimal;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="1">
         <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
             <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
@@ -480,7 +480,7 @@ def button_calculate(self):
             </p>
         </li>
     </ol>
-</ol>
+<ol>
 
 <b>CODE</b>: yoma_subscriptions/models/yfl_financial_lease.py
 
@@ -502,7 +502,7 @@ def save_button(self):
             })
 ```
 
-<ol>
+</ol>
     <li dir="ltr" style="list-style-type:lower-roman;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="3">
         <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
             <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
@@ -629,7 +629,7 @@ Traceability | Yes
             </p>
         </li>
     </ol>
-</ol>
+<ol>
 <br/>
 
 <b>CODE:</b>
@@ -650,7 +650,7 @@ def compute_financial_lease(self):
         self.total_principal = self.total_repayment - self.total_interest
 ```
 
-<ol>
+</ol>
     <li dir="ltr" style="list-style-type:decimal;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="1">
         <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
             <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
@@ -720,7 +720,7 @@ def compute_financial_lease(self):
             </p>
         </li>
     </ol>
-</ol>
+<ol>
 <b>CODE:</b>
 
 ```python
@@ -770,7 +770,7 @@ def compute_financial_lease_line_first_sequence(self, sequence, start_date, comp
         return data
 ```
 
-<ol>
+</ol>
     <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
         <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
             <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
@@ -829,7 +829,7 @@ def compute_financial_lease_line_first_sequence(self, sequence, start_date, comp
             </p>
         </li>
     </ol>
-</ol>
+<ol>
 <b>CODE:</b>
 
 ```python
@@ -849,7 +849,7 @@ def compute_financial_lease_line_sequence(self, sequence, previous_line_month_lo
         return data
 ```
 
-<ol>
+</ol>
     <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
         <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
             <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
@@ -917,7 +917,7 @@ def compute_financial_lease_line_sequence(self, sequence, previous_line_month_lo
             </p>
         </li>
     </ol>
-</ol>
+<ol>
 <b>CODE:</b>
 
 ```python
@@ -941,6 +941,8 @@ def compute_financial_lease_line_last_sequence(self, sequence, start_date, previ
                     'admin_fee': admin_fee}
         return data
 ```
+
+</ol>
 
 ***
 
@@ -1259,6 +1261,7 @@ Traceability |  
 </span>
 </h2>
 <br />
+<b>CODE:</b> yoma_subscriptions/models/yfl_early_termination.py
 
 <b>Description</b> | <b>Early Termination function for Financial Lease</b>
 -- | --
@@ -1305,6 +1308,32 @@ Traceability | Trace on Early Termination date and details record within Log Not
             </span>
         </p>
     </li>
+
+<ol>
+<b>CODE:</b> yoma_subscriptions/models/sale_subscription.py
+
+```python
+    def early_termination_financial_action(self):
+        self.ensure_one()
+        subscription_lines = self.env['sale.subscription.line'].search(
+            [('yfl_lease_type', 'in', ('financial', 'operation')), ('analytic_account_id', '=', self.id)])
+        action = {
+            'name': 'Early Termination',
+            'view_mode': 'form',
+            'res_model': 'yfl.early.termination',
+            'view_id': self.env.ref('yoma_subscriptions.yfl_early_termination_view_form').id,
+            'type': 'ir.actions.act_window',
+            'context': {
+                'show_button': True,
+                'default_sub_id': self.id,
+                'default_vehicle_id': subscription_lines.mapped('vehicle_id').ids,
+            },
+            'target': 'new',
+        }
+        return action
+```
+
+</ol>
     <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
         <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
             <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
@@ -1328,5 +1357,542 @@ Traceability | Trace on Early Termination date and details record within Log Not
             </p>
         </li>
     </ol>
+    <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+        <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+            <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                Select financial_lease_id with financial_lease_id.vehicle_id = vehicle_id selected on #4
+            </span>
+        </p>
+    </li>
+    <ol>
+        <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+            <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                    currency_id = financial_lease_id.curency_id
+                </span>
+            </p>
+        </li>
+        <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+            <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                    tenor = financial_lease_id.tenor
+                </span>
+            </p>
+        </li>
+    </ol>
+    <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+        <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+            <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                Within the yfl_early_termination_line, compute as per following when user click on Calculate button
+            </span>
+        </p>
+    </li>
+    <ol>
+        <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+            <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                    Get every yfl_financial_lease_line.id that yfl_financial_lease_line.invoice_no is not set → Insert those ids into yfl_early_termination_line.id 
+                </span>
+            </p>
+        </li>
+        <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+            <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                    yfl_early_termination_line.line_sequence & yfl_early_termination_line.line_interest & yfl_early_termination_line.current_month will be populated as per financial_lease_line_id
+                </span>
+            </p>
+        </li>
+        <ol>
+            <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+                <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                    <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                        Sort every on yfl_early_termination_line.line_sequence as ascending
+                    </span>
+                </p>
+            </li>
+        </ol>
+        <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+            <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                    yfl_early_termination_line.interest = accumulated sum of all of yfl_early_termination_line.line_interest of current line until the last line 
+                </span>
+            </p>
+        </li>
+        <ol>
+            <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+                <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                    <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                        Example: if we have 5 lines
+                    </span>
+                </p>
+            </li>
+            <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+                <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                    <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                        1st line interest = sum of line_interest of all 5 line
+                    </span>
+                </p>
+            </li>
+            <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+                <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                    <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                        2nd line interest = sum of line_interest of 4 lines (except 1st line)
+                    </span>
+                </p>
+            </li>
+            <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+                <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                    <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                        Continue until the last one
+                    </span>
+                </p>
+            </li>
+        </ol>
+        <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+            <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                    yfl_early_termination_line.principal = yfl_early_termination_line.financial_lease_line_id.loan_balance + yfl_early_termination_line.financial_lease_line_id.principal + yfl_early_termination_line.financial_lease_line_id.principal of every financial_lease_line_id with sequence > current line sequence
+                </span>
+            </p>
+        </li>
+        <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+            <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                    yfl_early_termination_line.outstanding calculation:
+                </span>
+            </p>
+        </li>
+        <ol>
+            <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+                <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                    <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                        Get the yfl_early_termination.financial_lease.id
+                    </span>
+                </p>
+            </li>
+            <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+                <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                    <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                        Query all yfl_financial_lease_line.id with the financial_lease.id in i
+                    </span>
+                </p>
+            </li>
+            <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+                <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                    <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                        Query on all yfl_financial_lease_line.id the invoice_id
+                    </span>
+                </p>
+            </li>
+            <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+                <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                    <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                        Get the invoice_id with invoice_id.payment_state = not_paid
+                    </span>
+                </p>
+            </li>
+            <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+                <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                    <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                        Get the invoice_id.amount_total_signed of the invoice_id from iv
+                    </span>
+                </p>
+            </li>
+            <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+                <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                    <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                        Sum all the amount_total_signed of v
+                    </span>
+                </p>
+            </li>
+            <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+                <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                    <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                        yfl_early_termination_line.outstanding = Result of vi + yfl_early_termination.financial_lease_line_id.monthly_payment
+                    </span>
+                </p>
+            </li>
+        </ol>
+        <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+            <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                    yfl_early_termination_line.late_fee will be input by user
+                </span>
+            </p>
+        </li>
+        <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+            <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                    yfl_early_termination_line.buy_out = early_termination_id.processing_fee + ((remaining_month/financial_lease_line_id.finanicial_lease.id.tenor) x early_termination_id.cost_recovery) + principal + outstanding + late_fee
+                </span>
+            </p>
+        </li>
+        <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+            <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                    yfl_early_termination_line.early_fee = buy_out - (principal + outstanding + late_fee)
+                </span>
+            </p>
+        </li>
+        <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+            <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                    yfl_early_termination_line.final_price = sum of buy_out + early_fee
+                </span>
+            </p>
+        </li>
+    </ol>
+<ol>
+<b>CODE:</b> yoma_subscriptions/models/yfl_early_termination.py
+
+```python
+def button_calculate(self):
+        self.ensure_one
+        if self.vehicle_id:
+            self._calculate()
+            self.calculate_check = True
+            return {
+                'view_mode': 'form',
+                'res_model': self._name,
+                'res_id': self.id,
+                'type': 'ir.actions.act_window',
+                'target': 'new',
+                'view_id': self.env.ref('yoma_subscriptions.yfl_early_termination_view_form').id,
+                'context': {
+                    'show_button': True
+                }
+            }
+        else:
+            raise ValidationError('You must select Vehicle first')
+
+    def _calculate(self):
+        self.ensure_one()
+        total_months = len(self.financial_lease_id.financial_lease_line_ids)
+        subscription_line = self.env['sale.subscription.line'].search(
+            [('analytic_account_id', '=', self.sub_id.id), ('vehicle_id', '=', self.vehicle_id.id)])
+        if subscription_line.vehicle_id:
+            financial_lease_lines = self.financial_lease_id.financial_lease_line_ids.filtered(
+                lambda l: l.financial_lease_id.id == self.financial_lease_id.id and (not l.invoice_id))
+            datas = [(5, 0, 0)]
+            list_interest = []
+            total_aggregate_principal_lease_line = financial_lease_lines.mapped('principal')
+            fl_line_has_draft_invoices = financial_lease_lines.filtered(lambda l: l.invoice_id and l.invoice_id.payment_state == 'not_paid')
+            amount_total_signed_list = []
+            for fl_line_has_draft_invoice in fl_line_has_draft_invoices:
+                amount_total_signed_list.append(fl_line_has_draft_invoice.invoice_id.amount_total_signed)
+            sum_amount_total_signed = sum(amount_total_signed_list)
+            for financial_lease_line in financial_lease_lines:
+                remaining_months = total_months - financial_lease_line.month + 1
+                recovery_cost_line = (remaining_months/self.tenor) * self.cost_recovery
+                line_interest = financial_lease_line.interest
+                list_interest.append(line_interest)
+                aggregate_principal_lease_line = total_aggregate_principal_lease_line[financial_lease_line.sequence:]
+                principal = financial_lease_line.loan_balance + sum(aggregate_principal_lease_line)
+                outstanding = financial_lease_line.monthly_repayment + sum_amount_total_signed
+                data = {
+                    'principal': principal,
+                    'outstanding': outstanding,
+                    'financial_lease_line_id': financial_lease_line.id,
+                    'current_month': financial_lease_line.month,
+                    'line_sequence': financial_lease_line.sequence,
+                    'line_interest': line_interest,
+                    'recovery_cost': recovery_cost_line
+                }
+                datas.append((0, 0, data))
+            self.write({'termination_line_ids': datas})
+            # TODO all sequence termination line is 0 -> need fix, data is correct
+            for early_termination_line in self.termination_line_ids:
+                early_termination_line.update(
+                    {'interest': sum(list_interest[early_termination_line.line_sequence:])})
+```
+
+</ol>
+    <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+        <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+            <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                Save button clicked and User can view it on Smart Button of yfl_financial_lease form view
+            </span>
+        </p>
+    </li>
+    <ol>
+        <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+            <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                    yfl_early_termintation.state = draft
+                </span>
+            </p>
+        </li>
+    </ol>
+    <ol>
+<b>CODE:</b> yoma_subscriptions/models/yfl_early_termination.py
+
+```python
+def save_button(self):
+        self.ensure_one()
+        if not self.vehicle_id:
+            raise ValidationError('You must select Vehicle first')
+        elif not self.calculate_check:
+            raise ValidationError(
+                'You will need to calculate the Financial Lease Information before saving')
+        else:
+            for rec in self:
+                rec.sub_id.write({
+                    'early_termination_id': rec.id
+                })
+```
+
+</ol>
+    <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+        <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+            <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                When user click on Generate Invoice button from the yfl_early_termination form view
+            </span>
+        </p>
+    </li>
+    <ol>
+        <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+            <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                    A wizard will pop up for user with yfl_early_termination model as these field copied from the yfl_early_termination.id 
+                </span>
+            </p>
+        </li>
+        <ol>
+            <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+                <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                    <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                        <b>processing_fee</b>
+                    </span>
+                </p>
+            </li>
+            <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+                <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                    <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                        <b>cost_recovery</b>
+                    </span>
+                </p>
+            </li>
+            <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+                <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                    <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                        <b>Disposition_fee</b>
+                    </span>
+                </p>
+            </li>
+            <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+                <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                    <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                        These field are enable to be changed
+                    </span>
+                </p>
+            </li>
+        </ol>
+        <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+            <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                    A m2m list view for yfl_early_termination_line will be populated from the  yfl_early_termination_line.early_termination_id
+                </span>
+            </p>
+        </li>
+        <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+            <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                    yfl_early_termintation_line.select will be visible for user to choose
+                </span>
+            </p>
+        </li>
+    </ol>
+    <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+        <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+            <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                User selects the yfl_early_termintation_line.select → Press Confirm button
+            </span>
+        </p>
+    </li>
+    <ol>
+        <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+            <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                    Get the yfl_early_termintation_line.financial_lease_id & Get the yfl_early_termination_line.financial_lease_line_id of the line with yfl_early_termintation_line.select = true 
+                </span>
+            </p>
+        </li>
+        <ol>
+            <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+                <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                    <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                        Within the financial_lease_Id → delete the financial_lease_line_id selected and all of the financial_lease_line_id with sequence > the financial_lease_line_id.sequence selected
+                    </span>
+                </p>
+            </li>
+            <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+                <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                    <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                        Example: if the sequence of financial_lease_line_id selected = 20 and there’s other financial_lease_line_id until 36 → delete the financial_lease_line_id with sequence from 20 to 36
+                    </span>
+                </p>
+            </li>
+        </ol>
+        <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+            <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                    Generate the account.move.id with move_type = in_invoice
+                </span>
+            </p>
+        </li>
+        <ol>
+            <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+                <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                    <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                        account.move.partner = yfl_early_termination.sub_id.partner
+                    </span>
+                </p>
+            </li>
+            <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+                <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                    <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                        account.move.line.product_id = yfl_early_termination.financial_lease_id.sub_line_id.product_id
+                    </span>
+                </p>
+            </li>
+            <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+                <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                    <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                        account.move.line.name = join <b>Early Termination</b> & yfl_early_termination.financial_lease_id.name
+                    </span>
+                </p>
+            </li>
+            <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+                <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                    <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                        account.move.journal_id following base Odoo
+                    </span>
+                </p>
+            </li>
+            <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+                <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                    <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                        account.move.currency_id = yfl_early_termination.currency_id
+                    </span>
+                </p>
+            </li>
+            <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+                <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                    <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                        account.move.line.analytic_account_id.id = yfl_early_termination.financial_lease_id.sub_line_id.analytic_acc_id.id
+                    </span>
+                </p>
+            </li>
+            <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+                <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                    <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                        account.move.line.quantity = 1
+                    </span>
+                </p>
+            </li>
+            <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+                <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                    <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                        account.move.line.price_unit = sum of yfl_early_termination.processing_fee , yfl_early_termination.cost_recovery , yfl_early_termination.disposition_fee, yfl_early_termination_line.
+                    </span>
+                </p>
+            </li>
+        </ol>
+        <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+            <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                    Update yfl_early_termination.financial_lease_id.early_termination = true
+                </span>
+            </p>
+        </li>
+        <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+            <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                    yfl_early_termintation.state = done
+                </span>
+            </p>
+        </li>
+        <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+            <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                    Adding relationship between account.move.id created with sale.subscription.id → user can view it through sale.subscription smart button Invoice
+                </span>
+            </p>
+        </li>
+    </ol>
+<ol>
+<b>CODE</b>: yoma_subscriptions/models/yfl_early_termination.py
+
+```python
+def button_generate_invoice(self):
+        self.ensure_one()
+        if self.calculate_check:
+            action = self.env["ir.actions.act_window"]._for_xml_id(
+                'yoma_subscriptions.early_termination_wizard_action')
+            action.update({
+                'context': {
+                    'default_id': self.id,
+                    'default_state': 'draft'},
+                'res_id': self.id
+            })
+            return action
+        else:
+            raise ValidationError(
+                'You will need to calculate the Financial Lease Information first')
+
+def button_confirm(self):
+        self.ensure_one()
+        termination_lines = self.termination_line_ids
+        select_termination_line = termination_lines.filtered(
+            lambda l: l.select)
+        financial_lease_id = self.financial_lease_id
+        if len(select_termination_line) > 1:
+            raise ValidationError('You only can select 1 record')
+        if select_termination_line:
+            delete_termination_lines = termination_lines.filtered(
+                lambda l: not l.select)
+            delete_termination_lines.unlink()
+            financial_lease_lines = financial_lease_id.financial_lease_line_ids
+            select_month_financia_lease_line = financial_lease_lines.filtered(lambda l: l.month == select_termination_line.current_month).month
+            delete_fl_lines = financial_lease_lines.filtered(lambda l: l.month >= select_month_financia_lease_line and l.invoice_id != True)
+            delete_fl_lines.unlink()
+            select_termination_line.select = False
+            price_unit = self.processing_fee + self.cost_recovery + \
+                self.disposition_fee + select_termination_line.final_price
+            move = self.env['account.move'].create({
+                'move_type': 'out_invoice',
+                'business_type' : 'out_lease',
+                'state': 'draft',
+                'date': date.today(),
+                'invoice_date': date.today(),
+                'partner_id': self.sub_id.partner_id.id,
+                'currency_id': self.sub_id.currency_id.id,
+                'invoice_line_ids': [(0, 0, {
+                        'name': 'Early Termination ' + str(financial_lease_id.name),
+                        'product_id': financial_lease_id.sub_line_id.product_id.id,
+                        'analytic_account_id': financial_lease_id.sub_line_id.analytic_acc_id.id,
+                        'quantity': 1.0,
+                        'price_unit': price_unit,
+                        'analytic_tag_ids': self.sub_id.tag_ids,
+                        'subscription_id': self.sub_id.id,
+                        }),
+                    ]
+                })
+            financial_lease_id.write({'state': 'terminate',
+                                      'early_termination': True})
+            financial_lease_id.sub_line_id.write({'early_termination': True})
+            if set(self.sub_id.recurring_invoice_line_ids.mapped('early_termination')) == {True}:
+                self.sub_id.set_close()
+            self.write({
+                'early_termination': True,
+                'state': 'done'
+            })
+            return move
+        else:
+            raise ValidationError(
+                'You must select Termination line before press Confirm')
+```
+
+</ol>
 </ol>
 
