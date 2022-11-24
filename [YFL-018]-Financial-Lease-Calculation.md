@@ -658,7 +658,7 @@ def compute_financial_lease(self):
             </span>
         </p>
     </li>
-    <ol style="margin-top:0;margin-bottom:0;padding-inline-start:48px;">
+        <ol style="margin-top:0;margin-bottom:0;padding-inline-start:48px;">
         <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
             <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
                 <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
@@ -666,60 +666,80 @@ def compute_financial_lease(self):
                 </span>
             </p>
         </li>
-        <ol style="margin-top:0;margin-bottom:0;padding-inline-start:48px;">
+        <ol>
+            <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+                <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                    <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                        <div>Get End Date the month of yfl_financial_lease.start_date → get the day of this date</div>
+                    </span>
+                </p>
+            </li>
             <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
                 <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
                     <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
                         <div>Get the day of yfl_financial_lease.start_date</div>
-                        <div class="'pl-2">If day of <b>yfl_financial_lease_start_date</b> = 1 → then following <b>point biii</b></div>
-                        <div class="'pl-2">If day of <b>yfl_financial_lease_start_date</b> > 1 → following <b>next step</b></div>
+                    </span>
+                </p>
+            </li>
+            <ol>
+                <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+                    <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                        <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                            <div>If day of yfl_financial_lease_start_date = 1 → then following point iic</div>
+                        </span>
+                    </p>
+                </li>
+                <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+                    <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                        <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                            <div>If day of yfl_financial_lease_start_date > 1 → following next step</div>
+                        </span>
+                    </p>
+                </li>
+            </ol>
+            <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+                <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                    <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                        Compute  (( <b>result in point a</b> ) - (<b>result in point b</b> ) + 1) / (total day of month of <b>yfl_financial_lease.start_date</b>
+                    </span>
+                </p>
+            </li>
+            <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+                <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                    <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                        Compute <b>yfl_financial_lease_line.monthly_repayment</b> = <b>yfl_financial_lease.monthly_payment</b> x <b>result of c</b> computation
+                    </span>
+                </p>
+            </li>
+            <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+                <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                    <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                        <b>yfl_finanacilal_lease_line.interest</b> = <b>yfl_financial_lease.fl_value</b> x (<b>yfl_finacial_lease.rates</b> / 12) x <b>result of c</b> computation
+                    </span>
+                </p>
+            </li>
+            <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+                <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                    <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                        <b>yfl_financial_lease_line.principal</b> = <b>yfl.financial_lease_line.monthly_repayment</b> - <b>yfl.financial_lease_line.interest</b>
+                    </span>
+                </p>
+            </li>
+            <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+                <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                    <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                        <b>yfl_financial_lease_line.loan_balance</b> = <b>yfl_finacial_lease.fl_value</b> - <b>yfl_financial_lease_line.principal</b>
+                    </span>
+                </p>
+            </li>
+            <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+                <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                    <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                        Compute <b>yfl_financial_lease.admin_fee</b> x <b>result of d</b>
                     </span>
                 </p>
             </li>
         </ol>
-        <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
-            <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
-                <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
-                    Compute  (( <b>result in point I</b> ) - (<b>result in point ii</b> ) + 1) / (total day of month of <b>yfl_financial_lease.start_date</b>
-                </span>
-            </p>
-        </li>
-        <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
-            <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
-                <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
-                    Compute <b>yfl_financial_lease_line.monthly_repayment</b> = <b>yfl_financial_lease.monthly_payment</b> x <b>result of iii</b> computation
-                </span>
-            </p>
-        </li>
-        <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
-            <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
-                <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
-                    <b>yfl_finanacilal_lease_line.interest</b> = <b>yfl_financial_lease.fl_value</b> x (<b>yfl_finacial_lease.rates</b> / 12) x <b>result of iii</b> computation
-                </span>
-            </p>
-        </li>
-        <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
-            <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
-                <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
-                    <b>yfl_financial_lease_line.principal</b> = <b>yfl.financial_lease_line.monthly_repayment</b> - <b>yfl.financial_lease_line.interest</b>
-                </span>
-            </p>
-        </li>
-        <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
-            <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
-                <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
-                    <b>yfl_financial_lease_line.loan_balance</b> = <b>yfl_finacial_lease.fl_value</b> - <b>yfl_financial_lease_line.principal</b>
-                </span>
-            </p>
-        </li>
-        <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
-            <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
-                <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
-                    Compute <b>yfl_financial_lease.admin_fee</b> x <b>result of iv</b>
-                </span>
-            </p>
-        </li>
-    </ol>
 <ol>
 <b>CODE:</b>
 
@@ -869,18 +889,25 @@ def compute_financial_lease_line_sequence(self, sequence, previous_line_month_lo
             <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
                 <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
                     <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
-                        If day of <b>yfl_financial_lease_start_date</b> = 1 → the calculation for last line will same as b
+                        If day of <b>yfl_financial_lease_start_date</b> = 1 → the calculation for last line will same as ii
                     </span>
                 </p>
             </li>
             <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
                 <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
                     <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
-                        Compute  (result in <b>point i</b>  x <b>yfl_financial_lease_start_date</b> / <b>monthrange</b> of <b>yfl_financial_lease_start_date</b>)
+                        If day of <b>yfl_financial_lease_start_date</b> > 1 → following next step
                     </span>
                 </p>
             </li>
         </ol>
+        <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
+            <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
+                <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
+                    Compute  (result in <b>point a</b>  x <b>yfl_financial_lease_start_date</b> / <b>monthrange</b> of <b>yfl_financial_lease_start_date</b>)
+                </span>
+            </p>
+        </li>
         <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
             <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
                 <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
@@ -891,7 +918,7 @@ def compute_financial_lease_line_sequence(self, sequence, previous_line_month_lo
         <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
             <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
                 <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
-                    <b>yfl_financial_lease_line.interest</b> = <b>yfl_financial_lease_line.loan_balance</b> of the <b>yfl_financial_lease_line.id</b> with <b>sequence - 1 x (<b>yfl_financial_lease.rates</b> x <b>result of ii</b>)
+                    <b>yfl_financial_lease_line.interest</b> = <b>yfl_financial_lease_line.loan_balance</b> of the <b>yfl_financial_lease_line.id</b> with <b>sequence - 1 x (<b>yfl_financial_lease.rates</b> x <b>result of b</b>)
                 </span>
             </p>
         </li>
@@ -941,7 +968,7 @@ def compute_financial_lease_line_last_sequence(self, sequence, start_date, previ
                     'admin_fee': admin_fee}
         return data
 ```
-
+</ol>
 </ol>
 </ol>
 
@@ -1111,7 +1138,7 @@ Traceability |  
             <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
                 <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
                     <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
-                        <b>account.move.line.price_unit</b> = <b>result of point c</b>
+                        <b>account.move.line.price_unit</b> = <b>result of point iii</b>
                     </span>
                 </p>
             </li>
@@ -1140,7 +1167,7 @@ Traceability |  
                 <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
                     <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
                         <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
-                            <b>account.move.line.price_unit</b> = <b>result of d</b>
+                            <b>account.move.line.price_unit</b> = <b>result of iv</b>
                         </span>
                     </p>
                 </li>
@@ -1155,7 +1182,7 @@ Traceability |  
             <li dir="ltr" style="list-style-type:lower-alpha;font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="2">
                 <p dir="ltr" style="line-height:1.3800000000000001;margin-top:0pt;margin-bottom:0pt;" role="presentation">
                     <span style="font-size:10pt;font-family:Raleway,sans-serif;color:#000000;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">
-                        Insert the <b>account.move.id</b> into the <b>yfl_financial_line.id</b> get within point a (if we have multiple <b>sale.subscription.line.id</b> we do the same from <b>a → d</b> )
+                        Insert the <b>account.move.id</b> into the <b>yfl_financial_line.id</b> get within point i (if we have multiple <b>sale.subscription.line.id</b> we do the same from <b>i → iv</b> )
                     </span>
                 </p>
             </li>
